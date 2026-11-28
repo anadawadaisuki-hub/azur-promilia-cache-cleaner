@@ -12,7 +12,7 @@ Shader cache cleaner for **Azur Promilia** (蓝色星原：旅谣) on Windows.
 ```
 
 实测每次约 **430MB / 370 个文件**，而旧缓存**不复用、不删除**，两天就能堆到 3.3GB。
-文件名里的程序 ID 每次启动都不同（`<programID>_4_<shaderHash>.spcb`），
+文件名里的程序 ID 每次启动都不同（`programID_4_shaderHash.spcb`），
 所以旧文件永远不会被再次读取。
 
 ## 这个工具做什么
@@ -66,3 +66,18 @@ build.bat
 ## 许可
 
 MIT
+
+## 杀软检测说明
+
+本程序未做代码签名，VirusTotal 上有 4/68 引擎报毒，均为启发式/机器学习判定，
+无具体病毒家族：
+
+- Bkav Pro：`W32.Malware.7C40FE01`（该厂商对 .NET 小工具常年误报）
+- SecureAge：`Malicious`（无家族名）
+- CrowdStrike：`Win/malicious_confidence_60%`（置信度仅 60%）
+- SentinelOne：`Static AI - Suspicious PE`（通用可疑判定）
+
+程序只删除 `%TEMP%` 下 `ShaderProgramCodeCache` 里的 `*.spcb`，不联网、不注入、
+不修改游戏文件。源码公开，可自行审计或编译。
+
+VirusTotal: https://www.virustotal.com/gui/file/6cc8dcb95b99bf76c4149914bbcc79fca75de39c4dfc51e3f9062eba82691dfa
